@@ -81,9 +81,9 @@ function ToDoList() {
         return list;
     }
   }
-  
+
   return (
-    <div className={style.container}>
+    <div className={`${style.flex} ${style.container}`}>
       <div className={style.title}>
         {toDoList ? (
           <h1>To Do List</h1>
@@ -92,10 +92,10 @@ function ToDoList() {
         )}
       </div>
 
-      <div className={style.all}>
+      <div className={`${style.flex} ${style.all}`}>
         {newTask ? (
-          <div className={style.list}>
-            <div className={style.listTitle}>New List</div>
+          <div className={`${style.flex} ${style.list}`}>
+            <div className={`${style.flex} ${style.listTitle}`}>New List</div>
             <div className={style.tableContainer}>
               <table >
                 <thead>
@@ -107,28 +107,28 @@ function ToDoList() {
                     </tr>
                   ) : (
                     <tr>
-                      <th style={{ width: "50%" }}>Task</th>
-                      <th style={{ width: "30%" }}>Utilities</th>
+                      <th style={{ width: "60%" }}>Task</th>
+                      <th style={{ width: "20%" }}>Utilities</th>
                     </tr>
                   )}
                 </thead>
                 <tbody>
-                  {tasks.length == 0 && <tr><td colSpan={3} style={{ height: "150px" }}><div className={style.noItems}>No Items</div></td></tr>}
+                  {tasks.length == 0 && <tr><td colSpan={3} style={{ height: "150px" }}><div className={`${style.flexCenterCenter} ${style.noItems}`}>No Items</div></td></tr>}
                   {tasks.map((value, index) => {
                     return (
                       <tr key={index} className={value.check ? (toDoList ? style.completedOne : style.completedTwo) : ""}>
                         <td>
-                          <div className={style.task} onBlur={(e) => {
+                          <div className={`${style.flex} ${style.task}`} onBlur={(e) => {
                             if (!e.currentTarget.contains(e.relatedTarget)) {
                               changeEdit(false, index, "change");
                             }
                           }}>
-                            <span style={{}}><input type="text" value={value.task} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, index, "task")} /></span>
+                            <input type="text" value={value.task} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, index, "task")} />
                           </div>
                         </td>
                         {toDoList && (
                           <td>
-                            <div className={style.priority}>
+                            <div className={`${style.flex} ${style.priority}`}>
                               <select name="priority" value={value.priority} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, index, "priority")} >
                                 <option value="1">Urgent</option>
                                 <option value="2">High</option>
@@ -139,12 +139,14 @@ function ToDoList() {
                           </td>
                         )}
                         <td>
-                          <div className={style.icons}>
+                          <div className={`${style.flexCenterCenter} ${style.icons}`}>
                             <input type="checkbox" name="toDo1" title="Done" value={value.check} checked={value.check} onChange={() => changeEdit(0, index, "check")} />
-                            <button className={style.iconButton} title="Edit" disabled={value.check} onClick={() => changeEdit(true, index, "change")}>
-                              <EditIcon size={25} />
+                            <button className={`${style.flex} ${style.iconButton}`} title="Edit" disabled={value.check} onClick={() => changeEdit(true, index, "change")}>
+                              <EditIcon className={style.editDeleteIcon} />
                             </button>
-                            <span title="Remove"> <Trash2 onClick={() => removeItem(index)} /> </span>
+                            <button className={`${style.flex} ${style.iconButton}`} title="Remove" onClick={() => removeItem(index)}>
+                              <Trash2 className={style.editDeleteIcon} />
+                            </button>
                           </div>
                         </td>
                       </tr>
@@ -154,19 +156,19 @@ function ToDoList() {
               </table>
             </div>
 
-            <div className={style.bottom}>
+            <div className={`${style.flex} ${style.bottom}`}>
               {toDoList ? (
                 <button onClick={goForNewTask}>New Task</button>
               ) : (
                 <button onClick={goForNewTask}>New Item</button>
               )}
-              <div className={style.bottomRight}>
+              <div className={`${style.flex} ${style.bottomRight}`}>
                 <button>Save Changes</button>
                 <div className={style.filterContainer}>
                   {showFilters &&
                     <div className={style.filtersAll}>
-                      <span className={style.filterTitle}>Filters</span>
-                      <div className={style.filters}>
+                      <span className={`${style.flex} ${style.filterTitle}`}>Filters</span>
+                      <div className={`${style.flex} ${style.filters}`}>
                         {toDoList && <span className={style.filter} onClick={() => setTasks(sortTasks("priorityasc", tasks))}>Priority Ascending</span>}
                         {toDoList && <span className={style.filter} onClick={() => setTasks(sortTasks("prioritydesc", tasks))}>Priority Descending</span>}
                         <span className={style.filter} onClick={() => setTasks(sortTasks("ascending", tasks))}>Name Ascending</span>
@@ -179,9 +181,9 @@ function ToDoList() {
               </div>
             </div>
           </div>) : (
-          <div className={style.list}>
-            <div className={style.listTitle}>New Item</div>
-            <div className={style.newTask}>
+          <div className={`${style.flex} ${style.list}`}>
+            <div className={`${style.flex} ${style.listTitle}`}>New Item</div>
+            <div className={`${style.flexCenterCenter} ${style.newTask}`}>
               <input type="text" name="name" value={task.name} onChange={checkNewTask} autoFocus />
               {toDoList && (
                 <>

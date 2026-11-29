@@ -27,19 +27,20 @@ exports.secretSanta = async (req, res) => {
         await transporter.verify();
 
         await Promise.all(
-        names.map(async (element) => {
-            const mailOptions = {
-                from: process.env.GMAIL_USER,
-                to: `${element.to}`,
-                subject: "Secret Santa",
-                text: `'Ετυχες τον/την ${element.name} μην το πεις σε κανέναν . \nΚαλά δώρα;).`
-            };
-            const info = await transporter.sendMail(mailOptions);
-            console.log('Email sent:', info.response);
-        }));
-        res.status(200);
+            names.map(async (element) => {
+                const mailOptions = {
+                    from: process.env.GMAIL_USER,
+                    to: `${element.to}`,
+                    subject: "Secret Santa",
+                    text: `'Ετυχες τον/την ${element.name} μην το πεις σε κανέναν . \nΚαλά δώρα;).`
+                };
+                const info = await transporter.sendMail(mailOptions);
+                console.log('Email sent:', info.response);
+            }));
+        return res.status(200).json({ message: "All emails sent successfully" });
     }
     catch (err) {
         console.error('Error sending email:', err);
+        return res.status(500).json({ error: err.message });
     }
 }

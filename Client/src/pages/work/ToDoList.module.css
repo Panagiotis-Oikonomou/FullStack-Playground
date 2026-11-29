@@ -1,41 +1,45 @@
+.flex {
+  display: flex;
+}
+
+.flexCenterCenter{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .container {
   width: 100%;
   height: 100%;
-  display: flex;
   flex-direction: column;
-  background-color: rgb(40, 47, 83);
+  background-color: rgb(58, 66, 106);
 }
 
 .title {
   color: white;
   text-align: center;
+  font-size: 0.7em;
   width: 100%;
-  margin-bottom: 100px;
 }
 
 .all {
-  display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   height: 100%;
-  gap: 30px;
   color: black;
 }
 
 .list {
-  display: flex;
   flex-direction: column;
   background-color: white;
   border: 3px solid black;
-  width: 50%;
-  height: 50%;
-  border-radius: 25px;
-  padding: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
 }
 
 .listTitle {
-  display: flex;
   justify-content: center;
   width: 100%;
   font-size: 1.2em;
@@ -43,7 +47,7 @@
 }
 
 .tableContainer {
-  max-height: 70%;
+  max-height: 80%;
   overflow-y: auto;
   overflow-x: auto;
   border-bottom: 3px solid black;
@@ -61,21 +65,20 @@
 
 .task,
 .priority {
-  display: flex;
   justify-content: center;
   width: 100%;
 }
 
 .icons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
-  gap: 5px;
+}
+
+.editDeleteIcon {
+  width: 20px;
+  height: 20px;
 }
 
 .bottom {
-  display: flex;
   justify-content: space-between;
   width: 100%;
   margin: auto;
@@ -86,31 +89,93 @@
   background-color: black;
   color: white;
   border-radius: 20px;
-  font-size: 1.1em;
+  font-size: 1em;
 }
 
 .bottomRight {
-  display: flex;
-  gap: 10px;
+  gap: 5px;
   cursor: pointer;
 }
 
 .newTask {
-  display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
   width: 100%;
-  height: 100%;
+  height: 70%;
   gap: 30px;
 }
 
 .noItems {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
   height: 100%;
+}
+
+.icons input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.newTask input[type="text"],
+.newTask select,
+.newTask button {
+  width: 80%;
+  height: 30px;
+}
+
+.filtersAll {
+  position: absolute;
+  height: 120px;
+  width: 100px;
+  border: 3px solid black;
+  background-color: white;
+  padding: 2px;
+  bottom: 100%;
+  right: 0;
+}
+
+.filters {
+  flex-direction: column;
+  height: 80%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 5px;
+}
+
+.icons input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid black;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  position: relative;
+}
+
+.tableContainer input[type="text"],
+.tableContainer select {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  font-size: 1em;
+  text-align: center;
+}
+
+.filterTitle {
+  width: 100%;
+  border-bottom: 2px solid black;
+  cursor: default;
+}
+
+.filterContainer {
+  position: relative;
 }
 
 .completedOne,
@@ -135,50 +200,6 @@
   pointer-events: none;
 }
 
-.newTask input[type="text"],
-.newTask select,
-.newTask button {
-  width: 50%;
-  height: 30px;
-}
-
-.filterContainer {
-  position: relative;
-}
-
-.filtersAll {
-  position: absolute;
-  height: 120px;
-  width: 100px;
-  border: 3px solid black;
-  background-color: white;
-  padding: 2px;
-  bottom: 100%;
-  right: 0;
-}
-
-.filters {
-  display: flex;
-  flex-direction: column;
-  height: 80%;
-  width: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  gap: 5px;
-}
-
-.filterTitle {
-  display: flex;
-  width: 100%;
-  border-bottom: 2px solid black;
-  cursor: default;
-}
-
-.bottom button:hover,
-.newTask button:hover {
-  background-color: rgb(51, 50, 50);
-}
-
 .list th,
 .list td {
   border: none;
@@ -196,11 +217,6 @@
   z-index: 2;
 }
 
-.list tr:hover,
-.filter:hover {
-  background-color: grey;
-}
-
 .iconButton {
   background: none;
   border: none;
@@ -208,7 +224,6 @@
   margin: 0;
   color: inherit;
   cursor: pointer;
-  display: flex;
   align-items: center;
 }
 
@@ -218,48 +233,125 @@
   cursor: not-allowed;
 }
 
-.icons:hover {
-  cursor: pointer;
-}
-
-.icons input[type="checkbox"] {
-  appearance: none;
-  width: 23px;
-  height: 23px;
-  border: 2px solid black;
-  border-radius: 4px;
-  background: white;
-  cursor: pointer;
-  position: relative;
-}
-
 .icons input[type="checkbox"]:checked {
   background-color: black;
   border-color: black;
 }
 
-.icons input[type="checkbox"]:checked::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 2px;
-  width: 5px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+.icons:hover {
+  cursor: pointer;
 }
 
-.tableContainer input[type="text"] {
-  width: 100%;
-  box-sizing: border-box;
-  border: none;
-  font-size: 1.1em;
-  text-align: center;
+.list tr:hover,
+.filter:hover {
+  background-color: grey;
 }
 
-@media only screen and (min-width: 600px) {}
+.bottom button:hover,
+.newTask button:hover {
+  background-color: rgb(51, 50, 50);
+}
 
-@media only screen and (min-width: 768px) {}
+@media only screen and (min-width: 600px) {
+  .title {
+    font-size: 0.9em;
+  }
 
-@media only screen and (min-width: 1200px) {}
+  .list {
+    padding: 10px;
+  }
+
+  .icons {
+    gap: 7px;
+  }
+
+  .editDeleteIcon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .bottom button,
+  .newTask button {
+    font-size: 1.2em;
+  }
+
+  .bottomRight {
+    gap: 10px;
+  }
+
+  .icons input[type="checkbox"]:checked::after {
+    left: 5px;
+  }
+  .filtersAll {
+    height: 160px;
+    width: 140px;
+  }
+
+  .filters {
+    gap: 10px;
+  }
+
+  .icons input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tableContainer input[type="text"],
+  .tableContainer select {
+    font-size: 1.1em;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .listTitle {
+    font-size: 1.5em;
+  }
+
+  .editDeleteIcon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .bottom button,
+  .newTask button {
+    font-size: 1.4em;
+  }
+
+  .newTask input[type="text"],
+  .newTask select,
+  .newTask button {
+    width: 50%;
+  }
+
+  .icons input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tableContainer input[type="text"],
+  .tableContainer select {
+    font-size: 1.2em;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .container {
+    gap: 100px;
+  }
+
+  .list {
+    width: 80%;
+    height: 80%;
+    border-radius: 25px;
+    padding: 20px;
+  }
+
+  .tableContainer {
+    max-height: 70%;
+  }
+
+  .icons input[type="checkbox"]:checked::after {
+    left: 6px;
+    top: 1px;
+  }
+}
