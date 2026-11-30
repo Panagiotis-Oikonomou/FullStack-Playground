@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import style from "./ToDoList.module.css";
 import { Trash2, EditIcon, Filter } from "lucide-react";
 import Swal from "sweetalert2";
-import { sortByNameAscending, sortByNameDescending, sortByPriorityAscending, sortByPriorityDescending } from "../../utils/sorting";
+import { sortByNameAscending, sortByNameDescending, sortByPriorityAscending, sortByPriorityDescending } from "../../../utils/sorting";
 
 function ToDoList() {
   const [tasks, setTasks] = useState([]);

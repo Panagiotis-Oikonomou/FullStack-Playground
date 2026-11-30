@@ -44,7 +44,7 @@ function Home() {
                 </div>
 
                 <div className={style.other}>
-                    <Link to="/to-do-list" className={style.insideOther}>
+                    <Link to="/my-to-do-lists" className={style.insideOther}>
                             <div className={style.eachOther}>
                                 <img src={toDoList} />
                             </div>
