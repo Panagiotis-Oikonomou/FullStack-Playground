@@ -14,8 +14,10 @@ function App() {
       <Route path="/rock_paper_scissors" element={<RPS/>}></Route>
       <Route path="/tictactoe" element={<TicTacToe/>}></Route>
       <Route path="/secret-santa" element={<SecretSanta/>}></Route>
+      
       <Route path="/my-to-do-lists" element={<MyToDoLists/>}></Route>
-      <Route path="/to-do-list" element={<ToDoList/>}></Route>
+      <Route path="/to-do-list/newList/:type/:name" element={<ToDoList/>}></Route>
+      <Route path="/to-do-list/list/:type/:name" element={<ToDoList/>}></Route>
 
       <Route path="/*" element={<Navigate to="/"/>}></Route>
     </Routes>

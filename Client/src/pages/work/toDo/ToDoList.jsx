@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import style from "./ToDoList.module.css";
 import { Trash2, EditIcon, Filter } from "lucide-react";
 import Swal from "sweetalert2";
 import { sortByNameAscending, sortByNameDescending, sortByPriorityAscending, sortByPriorityDescending } from "../../../utils/sorting";
 
 function ToDoList() {
+  let {type, name} = useParams();
+  type = type === "true" ? true : false;
   const [tasks, setTasks] = useState([]);
-  const toDoList = true;
   const [showFilters, setShowFilters] = useState(false);
   const [newTask, setNewTask] = useState(true);
   const [sortingMethod, setSortingMethod] = useState("ascending");
@@ -85,7 +87,7 @@ function ToDoList() {
   return (
     <div className={`${style.flex} ${style.container}`}>
       <div className={style.title}>
-        {toDoList ? (
+        {type ? (
           <h1>To Do List</h1>
         ) : (
           <h1>List</h1>
@@ -95,11 +97,11 @@ function ToDoList() {
       <div className={`${style.flex} ${style.all}`}>
         {newTask ? (
           <div className={`${style.flex} ${style.list}`}>
-            <div className={`${style.flex} ${style.listTitle}`}>New List</div>
+            <div className={`${style.flex} ${style.listTitle}`}>{name}</div>
             <div className={style.tableContainer}>
               <table >
                 <thead>
-                  {toDoList ? (
+                  {type ? (
                     <tr>
                       <th style={{ width: "50%" }}>Task</th>
                       <th style={{ width: "30%" }}>Priority</th>
@@ -116,7 +118,7 @@ function ToDoList() {
                   {tasks.length == 0 && <tr><td colSpan={3} style={{ height: "150px" }}><div className={`${style.flexCenterCenter} ${style.noItems}`}>No Items</div></td></tr>}
                   {tasks.map((value, index) => {
                     return (
-                      <tr key={index} className={value.check ? (toDoList ? style.completedOne : style.completedTwo) : ""}>
+                      <tr key={index} className={value.check ? (type ? style.completedOne : style.completedTwo) : ""}>
                         <td>
                           <div className={`${style.flex} ${style.task}`} onBlur={(e) => {
                             if (!e.currentTarget.contains(e.relatedTarget)) {
@@ -126,7 +128,7 @@ function ToDoList() {
                             <input type="text" value={value.task} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, index, "task")} />
                           </div>
                         </td>
-                        {toDoList && (
+                        {type && (
                           <td>
                             <div className={`${style.flex} ${style.priority}`}>
                               <select name="priority" value={value.priority} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, index, "priority")} >
@@ -157,7 +159,7 @@ function ToDoList() {
             </div>
 
             <div className={`${style.flex} ${style.bottom}`}>
-              {toDoList ? (
+              {type ? (
                 <button onClick={goForNewTask}>New Task</button>
               ) : (
                 <button onClick={goForNewTask}>New Item</button>
@@ -169,14 +171,14 @@ function ToDoList() {
                     <div className={style.filtersAll}>
                       <span className={`${style.flex} ${style.filterTitle}`}>Filters</span>
                       <div className={`${style.flex} ${style.filters}`}>
-                        {toDoList && <span className={style.filter} onClick={() => setTasks(sortTasks("priorityasc", tasks))}>Priority Ascending</span>}
-                        {toDoList && <span className={style.filter} onClick={() => setTasks(sortTasks("prioritydesc", tasks))}>Priority Descending</span>}
+                        {type && <span className={style.filter} onClick={() => setTasks(sortTasks("priorityasc", tasks))}>Priority Ascending</span>}
+                        {type && <span className={style.filter} onClick={() => setTasks(sortTasks("prioritydesc", tasks))}>Priority Descending</span>}
                         <span className={style.filter} onClick={() => setTasks(sortTasks("ascending", tasks))}>Name Ascending</span>
                         <span className={style.filter} onClick={() => setTasks(sortTasks("descending", tasks))}>Name Descending</span>
                       </div>
                     </div>
                   }
-                  {toDoList && <span title="Filter" onClick={() => setShowFilters(prev => !prev)}><Filter /></span>}
+                  {type && <span title="Filter" onClick={() => setShowFilters(prev => !prev)}><Filter /></span>}
                 </div>
               </div>
             </div>
@@ -185,7 +187,7 @@ function ToDoList() {
             <div className={`${style.flex} ${style.listTitle}`}>New Item</div>
             <div className={`${style.flexCenterCenter} ${style.newTask}`}>
               <input type="text" name="name" value={task.name} onChange={checkNewTask} autoFocus />
-              {toDoList && (
+              {type && (
                 <>
                   <select onChange={checkNewTask} name="priority" value={task.priority}>
                     <option value="" disabled>Select Priority</option>
@@ -197,7 +199,7 @@ function ToDoList() {
                   <button onClick={createTask} disabled={task.name == "" || task.priority == ""}>Create Task</button>
                 </>
               )}
-              {!toDoList && <button onClick={createTask} disabled={task.name == ""}>Create Item</button>}
+              {!type && <button onClick={createTask} disabled={task.name == ""}>Create Item</button>}
               <button onClick={goBack}>Go Back</button>
             </div>
           </div>

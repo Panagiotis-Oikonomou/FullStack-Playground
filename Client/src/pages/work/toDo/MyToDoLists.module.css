@@ -54,6 +54,8 @@
     padding: 5px;
     /* word-wrap: break-word; */
     word-break: break-all;
+    /* font-style: normal;
+    list-style: none; */
 }
 
 .addList {
@@ -142,6 +144,11 @@
     /* display: flex; */
     /* align-items: flex-start; */
     justify-content: flex-end;
+}
+
+.list a {
+  text-decoration: none;
+  color: inherit;
 }
 
 .list:hover,
