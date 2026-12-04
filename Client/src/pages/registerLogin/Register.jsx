@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import style from "./Register.module.css";
+import style from "./RegisterLogin.module.css";
 
 function Register() {
     const [data, setData] = useState({ username: "", password: "" });
     const [dataError, setDataError] = useState({ username: "", password: "" });
+    const [showPassword, setShowPassword] = useState(false);
 
     useEffect(() => { document.title = "Sign-Up" }, []);
 
@@ -46,7 +47,11 @@ function Register() {
                         </div>
                         <div className={style.inputs}>
                             <label htmlFor="password">Password</label>
-                            <input id="password" type="text" name="password" value={data.password} onChange={checkData} required />
+                            <input id="password" type={showPassword ? "text" : "password"} name="password" value={data.password} onChange={checkData} required />
+                            <div>
+                                <input id="showPassword" type="checkbox" value={showPassword} checked={showPassword} onChange={() => setShowPassword(p => !p)} />
+                                <label htmlFor="showPassword">Show Password</label>
+                            </div>
                             <div className={dataError.password ? style.error : ""}>{dataError.password}</div>
                         </div>
 

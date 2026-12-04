@@ -52,6 +52,7 @@
 }
 
 .formContainer input[type="text"],
+.formContainer input[type="password"],
 .formContainer button {
     width: 90%;
     font-size: 1.1em;
@@ -78,10 +79,11 @@
 
     .register {
         height: 70%;
-        width: 70%;
+        width: 60%;
     }
 
     .formContainer input[type="text"],
+    .formContainer input[type="password"],
     .formContainer button {
         width: 70%;
     }
@@ -97,6 +99,7 @@
     }
 
     .formContainer input[type="text"],
+    .formContainer input[type="password"],
     .formContainer button,
     .error {
         width: 90%;
@@ -121,6 +124,7 @@
     }
 
     .formContainer input[type="text"],
+    .formContainer input[type="password"],
     .formContainer button,
     .error {
         width: 60%;
