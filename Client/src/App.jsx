@@ -6,11 +6,14 @@ import TicTacToe from "./pages/games/TicTacToe";
 import SecretSanta from "./pages/fun/SecretSanta";
 import ToDoList from "./pages/work/toDo/ToDoList";
 import MyToDoLists from "./pages/work/toDo/MyToDoLists";
+import Register from "./pages/registerLogin/Register";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Home/>}></Route>
+      <Route path="/sign-up" element={<Register/>}></Route>
+
       <Route path="/rock_paper_scissors" element={<RPS/>}></Route>
       <Route path="/tictactoe" element={<TicTacToe/>}></Route>
       <Route path="/secret-santa" element={<SecretSanta/>}></Route>

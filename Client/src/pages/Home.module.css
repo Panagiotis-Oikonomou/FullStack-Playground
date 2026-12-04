@@ -7,11 +7,28 @@
 }
 
 .title {
+  display: flex;
+  flex-direction: column;
   color: black;
   text-align: center;
   width: 100%;
   margin-bottom: 20px;
   font-size: 0.8em;
+}
+
+.t {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  gap: 10px;
 }
 
 .all {
@@ -62,6 +79,14 @@
   height: 100%;
 }
 
+.buttons button {
+  background-color: black;
+  color: white;
+  border-radius: 20px;
+  font-size: 1.3em;
+  cursor: pointer;
+}
+
 .all a {
   text-decoration: none;
   color: inherit;
@@ -71,13 +96,38 @@
   background-color: orange;
 }
 
+.buttons button:hover {
+  background-color: rgb(51, 50, 50);
+}
+
 @media only screen and (min-width: 600px) {
+  .title {
+    flex-direction: row;
+  }
+
   .all {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .buttons {
+    justify-content: flex-end;
+    width: 30%;
+  }
+
+  .buttons button {
+    font-size: 1.3em;
   }
 }
 
 @media only screen and (min-width: 992px) {
+  .buttons {
+    width: 20%;
+  }
+
+  .buttons button {
+    font-size: 1.4em;
+  }
+
   .insideOther {
     flex-direction: row;
     gap: 5px;

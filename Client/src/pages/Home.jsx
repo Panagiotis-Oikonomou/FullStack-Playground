@@ -3,16 +3,21 @@ import rockPaperScissors from "../assets/images/rockPaperScissors/Rock-paper-sci
 import ticTacToe from "../assets/images/ticTacToe/ticTacToe.png";
 import secretSanta from "../assets/images/secretSanta/secretSanta.png";
 import toDoList from "../assets/images/toDoList/toDoList.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
 function Home() {
     useEffect(() => { document.title = "Home" }, []);
+    const navigate = useNavigate();
 
     return (
         <div className={style.container}>
             <div className={style.title}>
-                <h1>FullStack-Playground</h1>
+                <h1 className={style.t}>FullStack-Playground</h1>
+                <div className={style.buttons}>
+                    <button onClick={() => navigate("/sign-up")}>Sign-Up</button>
+                    <button onClick={() => navigate("/sign-in")}>Sign-In</button>
+                </div>
             </div>
 
             <div className={style.all}>
