@@ -5,7 +5,7 @@ import resetTimer from "../../utils/resetTimer";
 
 function Login() {
     const [data, setData] = useState({ username: "", password: "" });
-    const [dataError, setDataError] = useState("ss");
+    const [dataError, setDataError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
 
     useEffect(() => { document.title = "Sign-In" }, []);

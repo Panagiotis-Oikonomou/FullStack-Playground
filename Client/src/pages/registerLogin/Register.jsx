@@ -1,34 +1,47 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import style from "./RegisterLogin.module.css";
+import axios from "../../api/axios";
+import { checkUsername as cU } from "../../utils/checkUsername";
 
 function Register() {
     const [data, setData] = useState({ username: "", password: "" });
     const [dataError, setDataError] = useState({ username: "", password: "" });
     const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate();
+    const checkUsername = cU(setDataError);
 
     useEffect(() => { document.title = "Sign-Up" }, []);
 
     function checkData(e) {
         const { name, value } = e.target;
         let err = "";
+        const val = value.trim();
         const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$/;
         const spaceRegex = /\s/;
 
-        if (value.length === 0) err = "";
+        if (val.length === 0) err = "";
 
-        else if (value.length < 5 || value.length > 15) err = `Your ${name} needs to be between 5 and 15 characters`;
+        else if (val.length < 5 || val.length > 15) err = `Your ${name} needs to be between 5 and 15 characters`;
 
-        else if (name === "password" && !passwordRegex.test(value)) err = "Your password needs to have at least one capital letter,  one lower letter, numbers and special characters."
-        else if (spaceRegex.test(value)) err = "Your can't have spaces."
+        else if (name === "password" && !passwordRegex.test(val)) err = "Your password needs to have at least one capital letter,  one lower letter, numbers and special characters."
+        else if (spaceRegex.test(val)) err = "Your can't have spaces."
 
-        setData(p => ({ ...p, [name]: value }));
+        if(name === "username") checkUsername(val);
+        
+        setData(p => ({ ...p, [name]: val }));
         setDataError(p => ({ ...p, [name]: err }));
+        
     }
 
-    function register(e){
+    async function register(e){
         e.preventDefault();
-        // more
+        try {
+            const res = await axios.post("/public/register", data);
+            if(res.status === 201) navigate("/sign-in");
+        } catch (error) {
+            console.log(error.response?.data?.message || error.message);
+        }
     }
 
     return (
