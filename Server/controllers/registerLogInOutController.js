@@ -1,5 +1,6 @@
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
+const { createAccessToken, createRefreshToken, storeRefreshToken, sendCookie, clearCookie, deleteRefreshToken } = require("../helpFunctions/jwtManagement");
 
 exports.register = async (req, res) => {
     try {
@@ -25,7 +26,7 @@ exports.login = async (req, res) => {
 
         if (!username || !password) return res.status(400).json({ message: "Username and password are required" });
 
-        const dataSql = "SELECT username, password FROM users WHERE username = ?";
+        const dataSql = "SELECT * FROM users WHERE username = ?";
 
         const [user] = await db.execute(dataSql, [username]);
 
@@ -35,9 +36,36 @@ exports.login = async (req, res) => {
 
         if (!match) return res.status(401).json({ message: "Username or password are incorrect" });
 
-        return res.status(201).json({ message: "User registered successfully" });
+        const accessToken = createAccessToken(user[0].userid, user[0].username);  
+        const refreshToken = createRefreshToken(user[0].userid, user[0].username);
+
+        storeRefreshToken(refreshToken, user[0].userid);
+
+        sendCookie(res, refreshToken);
+        return res.status(201).json({ accessToken });
     } catch (error) {
         console.log(error);
         return res.status(500).json({ message: "Something went wrong" });
+    }
+}
+
+exports.logout = async (req, res) => {
+    try {
+        const cookies = req.cookies;
+        if (!cookies?.jwt) return res.sendStatus(204);
+        const refreshToken = cookies.jwt;
+        const dataSql = "SELECT * FROM refresh_tokens WHERE refresh_token = ?";
+
+        const [user] = await db.execute(dataSql, [refreshToken]);
+        if (user.length === 0) {
+            clearCookie(res);
+            return res.sendStatus(204);
+        }
+        
+        deleteRefreshToken(refreshToken);
+        clearCookie(res);
+        res.sendStatus(204);
+    } catch (error) {
+        console.log(error);
     }
 }
