@@ -24,9 +24,7 @@ function Login() {
         try {
             const res = await axios.post("/public/login", data);
             if (res.status === 201) navigate("/");
-            // else setDataError(res.data.message);
         } catch (error) {
-            // console.log(error.response?.data?.message || error.message);
             setDataError(error.response?.data?.message);
         }
     }
