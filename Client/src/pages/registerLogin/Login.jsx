@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import AuthContext from "../../context/AuthProvider";
 import style from "./RegisterLogin.module.css";
 import resetTimer from "../../utils/resetTimer";
 import axios from "../../api/axios";
 
 function Login() {
+    const { setAuth } = useContext(AuthContext);
     const [data, setData] = useState({ username: "", password: "" });
     const [dataError, setDataError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
@@ -23,9 +25,14 @@ function Login() {
         e.preventDefault();
         try {
             const res = await axios.post("/public/login", data);
-            if (res.status === 201) navigate("/");
+            if (res.status === 201) {
+                const accessToken = res?.data?.accessToken;
+                setAuth({ usr: data.username, accessToken });
+                navigate("/");
+            }
         } catch (error) {
-            setDataError(error.response?.data?.message);
+            if (error.response) setDataError(error.response?.data?.message);
+            else setDataError("No Server Response");
         }
     }
 
@@ -40,7 +47,7 @@ function Login() {
                     <form className={style.formContainer} onSubmit={login}>
                         <div className={style.inputs}>
                             <label htmlFor="username">Username</label>
-                            <input id="username" type="text" name="username" value={data.username} onChange={setTheData} required autoComplete="off"/>
+                            <input id="username" type="text" name="username" value={data.username} onChange={setTheData} required autoComplete="off" autoFocus />
                         </div>
                         <div className={style.inputs}>
                             <label htmlFor="password">Password</label>
