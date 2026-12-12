@@ -27,7 +27,6 @@ exports.login = async (req, res) => {
         if (!username || !password) return res.status(400).json({ message: "Username and password are required" });
 
         const dataSql = "SELECT * FROM users WHERE username = ?";
-
         const [user] = await db.execute(dataSql, [username]);
 
         if (user.length === 0) return res.status(401).json({ message: "Username or password are incorrect" });
@@ -40,7 +39,6 @@ exports.login = async (req, res) => {
         const refreshToken = createRefreshToken(user[0].userid, user[0].username);
 
         storeRefreshToken(refreshToken, user[0].userid);
-
         sendCookie(res, refreshToken);
         return res.status(201).json({ accessToken });
     } catch (error) {
