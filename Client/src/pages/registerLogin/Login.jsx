@@ -1,16 +1,18 @@
-import { useState, useEffect, useContext } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import AuthContext from "../../context/AuthProvider";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import style from "./RegisterLogin.module.css";
 import resetTimer from "../../utils/resetTimer";
 import axios from "../../api/axios";
+import useAuth from "../../hooks/useAuth";
 
 function Login() {
-    const { setAuth } = useContext(AuthContext);
+    const { setAuth } = useAuth();
+    const location = useLocation();
+    const navigate = useNavigate();
+    const from = location.state?.from?.pathname || "/";
     const [data, setData] = useState({ username: "", password: "" });
     const [dataError, setDataError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
-    const navigate = useNavigate();
 
     useEffect(() => { document.title = "Sign-In" }, []);
 
@@ -28,7 +30,7 @@ function Login() {
             if (res.status === 201) {
                 const accessToken = res?.data?.accessToken;
                 setAuth({ usr: data.username, accessToken });
-                navigate("/");
+                navigate(from, { replace: true });
             }
         } catch (error) {
             if (error.response) setDataError(error.response?.data?.message);
