@@ -4,3 +4,9 @@ import axios from "axios";
     baseURL: import.meta.env.VITE_API_URL,
     withCredentials: true
 });
+
+ export const axiosPrivate = axios.create({
+    baseURL: import.meta.env.VITE_API_URL,
+    headers: { 'Content-Type': 'application/json' },
+    withCredentials: true,
+});

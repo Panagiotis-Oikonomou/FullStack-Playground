@@ -6,12 +6,12 @@ const createAccessToken = (userid, username) => {
 }
 
 const createRefreshToken = (userid, username) => {
-    return jwt.sign({ userid, username }, process.env.REFRESH_TOKEN_SECRET, { expiresIn: "1d" });
+    return jwt.sign({ userid, username }, process.env.REFRESH_TOKEN_SECRET, { expiresIn: "1h" });
 }
 
 const storeRefreshToken = async (refreshToken, userid) => {
     try {
-        const sql = "INSERT INTO refresh_tokens (userid, refresh_token, expires_at) VALUES (?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 DAY))";
+        const sql = "INSERT INTO refresh_tokens (userid, refresh_token, expires_at) VALUES (?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 HOUR))";
 
         await db.execute(sql, [userid, refreshToken]);
     } catch (error) {

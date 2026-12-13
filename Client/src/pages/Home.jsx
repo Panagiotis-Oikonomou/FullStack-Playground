@@ -3,15 +3,18 @@ import rockPaperScissors from "../assets/images/rockPaperScissors/Rock-paper-sci
 import ticTacToe from "../assets/images/ticTacToe/ticTacToe.png";
 import secretSanta from "../assets/images/secretSanta/secretSanta.png";
 import toDoList from "../assets/images/toDoList/toDoList.png";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import useAuth from "../hooks/useAuth";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import axios from "../api/axios";
 
 function Home() {
     useEffect(() => { document.title = "Home" }, []);
     const { auth, setAuth } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+    const axiosPrivate = useAxiosPrivate();
 
     async function logout(){
         try {
@@ -21,6 +24,17 @@ function Home() {
             console.log(error);
         }
     }
+    useEffect(() => {
+        const getUsers = async () => {
+            try{const res = await axiosPrivate.get("/users");
+            console.log(res.data);}
+            catch(err){
+                navigate("/sign-in", {state: {from: location}, replace: true});
+            }
+        }
+
+        getUsers();
+    }, []);
 
     return (
         <div className={style.container}>
