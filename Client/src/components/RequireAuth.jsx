@@ -6,7 +6,7 @@ const RequireAuth = () => {
     const location = useLocation();
 
     return (
-        auth?.usr
+        auth?.accessToken
             ? <Outlet />
             : <Navigate to="/sign-in" state={{ from: location }} replace />
     )

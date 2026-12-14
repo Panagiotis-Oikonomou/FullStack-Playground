@@ -6,7 +6,7 @@ import axios from "../../api/axios";
 import useAuth from "../../hooks/useAuth";
 
 function Login() {
-    const { setAuth } = useAuth();
+    const { setAuth, persist, setPersist } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
     const from = location.state?.from?.pathname || "/";
@@ -17,6 +17,8 @@ function Login() {
     useEffect(() => { document.title = "Sign-In" }, []);
 
     useEffect(() => { resetTimer(dataError, setDataError) }, [dataError]);
+
+    useEffect(() => { localStorage.setItem("persist", persist); }, [persist]);
 
     function setTheData(e) {
         const { name, value } = e.target;
@@ -57,6 +59,10 @@ function Login() {
                             <div>
                                 <input id="showPassword" type="checkbox" value={showPassword} checked={showPassword} onChange={() => setShowPassword(p => !p)} />
                                 <label htmlFor="showPassword">Show Password</label>
+                            </div>
+                            <div>
+                                <input id="persist" type="checkbox" checked={persist} onChange={() => setPersist(p => !p)} />
+                                <label htmlFor="persist">Trust Device</label>
                             </div>
                         </div>
 

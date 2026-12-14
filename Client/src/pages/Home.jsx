@@ -3,46 +3,26 @@ import rockPaperScissors from "../assets/images/rockPaperScissors/Rock-paper-sci
 import ticTacToe from "../assets/images/ticTacToe/ticTacToe.png";
 import secretSanta from "../assets/images/secretSanta/secretSanta.png";
 import toDoList from "../assets/images/toDoList/toDoList.png";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import useAuth from "../hooks/useAuth";
-import useAxiosPrivate from "../hooks/useAxiosPrivate";
-import axios from "../api/axios";
+import useLogout from "../hooks/useLogout";
 
 function Home() {
     useEffect(() => { document.title = "Home" }, []);
-    const { auth, setAuth } = useAuth();
+    const { auth } = useAuth();
     const navigate = useNavigate();
-    const location = useLocation();
-    const axiosPrivate = useAxiosPrivate();
+    const logout = useLogout();
 
-    async function logout(){
-        try {
-            const res = await axios.get("/public/logout");
-            if(res.status === 204) setAuth({});
-        } catch (error) {
-            console.log(error);
-        }
-    }
-    useEffect(() => {
-        const getUsers = async () => {
-            try{const res = await axiosPrivate.get("/users");
-            console.log(res.data);}
-            catch(err){
-                navigate("/sign-in", {state: {from: location}, replace: true});
-            }
-        }
-
-        getUsers();
-    }, []);
+    async function signOut() { await logout(); }
 
     return (
         <div className={style.container}>
             <div className={style.title}>
                 <h1 className={style.t}>FullStack-Playground</h1>
                 <div className={style.buttons}>
-                    {auth.usr
-                        ? (<button onClick={logout}>Logout</button>)
+                    {auth.accessToken
+                        ? (<button onClick={signOut}>Logout</button>)
                         : <>
                             <button onClick={() => navigate("/sign-up")}>Sign-Up</button>
                             <button onClick={() => navigate("/sign-in")}>Sign-In</button>

@@ -8,7 +8,7 @@ function useRefreshToken() {
         setAuth(prev => {
             console.log(prev);
             console.log(res.data.accessToken);
-            return {...prev, accessToken: res.data.accessToken};
+            return {...prev, accessToken: res.data.accessToken, usr: res.data.username};
         });
         return res.data.accessToken;
     }

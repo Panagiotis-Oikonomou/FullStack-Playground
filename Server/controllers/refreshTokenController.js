@@ -8,7 +8,7 @@ exports.handleRefreshToken = async (req, res) => {
 
         if (!cookies?.jwt) return res.sendStatus(401);
         const refreshToken = cookies.jwt;
-        const dataSql = "SELECT * FROM refresh_tokens WHERE refresh_token = ?";
+        const dataSql = "SELECT rt.*, u.username FROM refresh_tokens rt JOIN users u ON u.userid=rt.userid WHERE refresh_token = ?";
 
         const [user] = await db.execute(dataSql, [refreshToken]);
 
@@ -17,7 +17,7 @@ exports.handleRefreshToken = async (req, res) => {
         jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, (err, decoded) => {
             if(err || user[0].userid !== decoded.userid) return res.sendStatus(403);
             const accessToken = createAccessToken(decoded.userid, decoded.username);
-            res.json({accessToken});
+            res.json({accessToken, usr: user[0].username});
         });
 
     } catch (error) {
