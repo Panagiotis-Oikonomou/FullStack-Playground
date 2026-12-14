@@ -2,11 +2,11 @@ const jwt = require("jsonwebtoken");
 const db = require("../config/db");
 
 const createAccessToken = (userid, username) => {
-    return jwt.sign({ userid, username }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "30s" });
+    return jwt.sign({ userid, username }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "10s" });
 }
 
 const createRefreshToken = (userid, username) => {
-    return jwt.sign({ userid, username }, process.env.REFRESH_TOKEN_SECRET, { expiresIn: "1h" });
+    return jwt.sign({ userid, username }, process.env.REFRESH_TOKEN_SECRET, { expiresIn: "15m" });
 }
 
 const storeRefreshToken = async (refreshToken, userid) => {

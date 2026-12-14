@@ -27,7 +27,8 @@ export default defineConfig([
             "ignoreRestSiblings": false,
             "ignoreUsingDeclarations": false,
             "reportUsedIgnorePattern": false
-        }]
+        }],
+        "react-hooks/set-state-in-effect": "off",
     }
 }
 ])
