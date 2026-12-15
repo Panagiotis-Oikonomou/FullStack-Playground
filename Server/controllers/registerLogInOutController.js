@@ -1,6 +1,6 @@
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
-const { createAccessToken, createRefreshToken, storeRefreshToken, sendCookie, clearCookie, deleteRefreshToken } = require("../helpFunctions/jwtManagement");
+const { createAccessToken, createRefreshToken, storeRefreshToken, sendCookie, clearCookie, deleteRefreshToken, findRefreshToken, deleteAllRefreshTokens } = require("../helpFunctions/jwtManagement");
 
 exports.register = async (req, res) => {
     try {
@@ -22,6 +22,8 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
     try {
+        const cookies = req.cookies;
+        console.log(`cookie available at login: ${JSON.stringify(cookies)}`)
         const { username, password } = req.body;
 
         if (!username || !password) return res.status(400).json({ message: "Username and password are required" });
@@ -35,10 +37,19 @@ exports.login = async (req, res) => {
 
         if (!match) return res.status(401).json({ message: "Username or password are incorrect" });
 
-        const accessToken = createAccessToken(user[0].userid, user[0].username);  
+        const accessToken = createAccessToken(user[0].userid, user[0].username);
         const refreshToken = createRefreshToken(user[0].userid, user[0].username);
 
-        storeRefreshToken(refreshToken, user[0].userid);
+        if (cookies?.jwt) {
+            const rt = cookies.jwt;
+            const foundUser = await findRefreshToken(rt);
+            if(!foundUser) await deleteAllRefreshTokens(user[0].userid)
+
+            else await deleteRefreshToken(cookies.jwt);
+            clearCookie(res);
+        }
+
+        await storeRefreshToken(refreshToken, user[0].userid);
         sendCookie(res, refreshToken);
         return res.status(201).json({ accessToken });
     } catch (error) {
@@ -52,15 +63,14 @@ exports.logout = async (req, res) => {
         const cookies = req.cookies;
         if (!cookies?.jwt) return res.sendStatus(204);
         const refreshToken = cookies.jwt;
-        const dataSql = "SELECT * FROM refresh_tokens WHERE refresh_token = ?";
 
-        const [user] = await db.execute(dataSql, [refreshToken]);
-        if (user.length === 0) {
+        const user = await findRefreshToken(refreshToken);
+        if (!user) {
             clearCookie(res);
             return res.sendStatus(204);
         }
-        
-        deleteRefreshToken(refreshToken);
+
+        await deleteRefreshToken(refreshToken);
         clearCookie(res);
         res.sendStatus(204);
     } catch (error) {

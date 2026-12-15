@@ -2,10 +2,12 @@ import { axiosPrivate } from "../api/axios";
 import { useEffect } from "react";
 import useRefreshToken from "./useRefreshToken";
 import useAuth from "./useAuth";
+import { useNavigate } from "react-router-dom";
 
 const useAxiosPrivate = () => {
     const refresh = useRefreshToken();
-    const {auth} = useAuth();
+    const {auth, setAuth} = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
         const requestIntercept = axiosPrivate.interceptors.request.use(
@@ -23,9 +25,16 @@ const useAxiosPrivate = () => {
                 const prevRequest = error?.config;
                 if(error?.response?.status === 403 && !prevRequest?.sent){
                     prevRequest.sent = true;
-                    const newAccessTOken = await refresh();
-                    prevRequest.headers['Authorization'] = `Bearer ${newAccessTOken}`;
-                    return axiosPrivate(prevRequest);
+                    try {
+                        const newAccessToken = await refresh();
+                        prevRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
+                        return axiosPrivate(prevRequest);
+
+                    } catch (err) {
+                        setAuth({});
+                        navigate('/login', { state: { from: location }, replace: true });
+                        return Promise.reject(err);
+                    }
                 }
                 return Promise.reject(error);
             }

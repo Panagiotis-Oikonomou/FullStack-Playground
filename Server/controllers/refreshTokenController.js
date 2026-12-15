@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 const db = require("../config/db");
-const { createAccessToken } = require("../helpFunctions/jwtManagement");
+const { createAccessToken, clearCookie, findRefreshToken, findHackedUser, deleteRefreshToken, deleteAllRefreshTokens, createRefreshToken, storeRefreshToken, sendCookie } = require("../helpFunctions/jwtManagement");
 
 exports.handleRefreshToken = async (req, res) => {
     try {
@@ -8,18 +8,37 @@ exports.handleRefreshToken = async (req, res) => {
 
         if (!cookies?.jwt) return res.sendStatus(401);
         const refreshToken = cookies.jwt;
-        const dataSql = "SELECT rt.*, u.username FROM refresh_tokens rt JOIN users u ON u.userid=rt.userid WHERE refresh_token = ?";
+        clearCookie(res);
 
-        const [user] = await db.execute(dataSql, [refreshToken]);
+        const user = await findRefreshToken(refreshToken);
+        // Detected refresh token reuse
+        if (!user) {
+            jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, async (err, decoded) => {
+                if (err) return res.sendStatus(403);
+                console.log("attemted refresh");
 
-        if (user.length === 0) return res.sendStatus(403);
+                const hackedUser = await findHackedUser(decoded.userid);
+                if (hackedUser) await deleteAllRefreshTokens(decoded.userid);
+            });
+            return res.sendStatus(403);
+        }
 
-        jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, (err, decoded) => {
-            if(err || user[0].userid !== decoded.userid) return res.sendStatus(403);
+        jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, async  (err, decoded) => {
+            if (err) {
+                console.log("expired rerfresh token");
+                await deleteRefreshToken(refreshToken);
+                return res.sendStatus(403);
+            }
+            if (user.userid !== decoded.userid) return res.sendStatus(403);
+
             const accessToken = createAccessToken(decoded.userid, decoded.username);
-            res.json({accessToken, usr: user[0].username});
+            const newRefreshToken = createRefreshToken(decoded.userid, decoded.username);
+            
+            await deleteRefreshToken(refreshToken);
+            await storeRefreshToken(newRefreshToken, decoded.userid);
+            sendCookie(res, newRefreshToken);
+            res.json({ accessToken, usr: user.username });
         });
-
     } catch (error) {
         console.log(error);
     }
