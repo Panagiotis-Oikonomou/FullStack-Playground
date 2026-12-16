@@ -2,16 +2,31 @@ import style from "./MyToDoLists.module.css";
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from "react-router-dom";
 import { HelpCircle, Trash } from "lucide-react";
+import useAxiosPrivate from "../../../hooks/useAxiosPrivate";
 import Swal from "sweetalert2";
 
 function MyToDoLists() {
-  const [lists, setLists] = useState([{name: "listkkkkkkkkkkkk1", type: false}, {name: "list2", type: true}, {name: "list3", type: false}, {name: "list1", type: false}, {name: "list2", type: true} ]);
+  // const [lists, setLists] = useState([{name: "listkkkkkkkkkkkk1", type: false}, {name: "list2", type: true}, {name: "list3", type: false}, {name: "list1", type: false}, {name: "list2", type: true} ]);
+  const [lists, setLists] = useState([]);
   const [newListForm, setNewListForm] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [newListOptions, setNewListOptions] = useState({ name: "", type: "" });
   const navigate = useNavigate();
+  const axiosPrivate = useAxiosPrivate();
 
   useEffect(() => { document.title = "My To Do Lists" }, []);
+
+  useEffect(() => {
+    const getMyLists = async () => {
+      try {
+        const res = await axiosPrivate.get("/my-to-do-lists");
+        if (res.data) setLists(res.data);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    getMyLists();
+  }, []);
 
   function checkChanges(e) {
     const { name, value } = e.target;
@@ -29,11 +44,11 @@ function MyToDoLists() {
       draggable: true,
       showCancelButton: true
     }).then((result) => {
-      if (result.isConfirmed) setLists(r => r.filter((_, i) => i !== index))
+      if (result.isConfirmed) setLists(r => r.filter(l => l.listid !== index));
     });
   }
 
-  function addNewList(){
+  function addNewList() {
     navigate(`/to-do-list/list/${newListOptions.type}/${newListOptions.name}`);
   }
 
@@ -71,15 +86,15 @@ function MyToDoLists() {
           }
         </div>
 
-        {lists.map((value, index) => (
-          <div className={style.list} title={value.name} key={index}>
+        {lists.map((value) => (
+          <div className={style.list} title={value.name} key={value.listid}>
             <div className={`${style.flex} ${style.insideList}`}>
               <div className={`${style.flex} ${style.settings}`}>
-                <Trash onClick={() => removeList(index)} />
+                <Trash onClick={() => removeList(value.listid)} />
               </div>
               <div className={`${style.flexCenterCenter} ${style.insideListName}`}>
-                <Link to={`/to-do-list/list/${value.type}/${value.name}`}>
-                  {value.name}
+                <Link to={`/to-do-list/list/${value.listtype}/${value.listname}`}>
+                  {value.listname}
                 </Link>
               </div>
             </div>

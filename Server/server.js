@@ -18,6 +18,7 @@ app.use("/fs-playground/public", require("./routes/registerLogInOutRoute"));
 app.use("/fs-playground/refresh", require("./routes/refresh"));
 app.use("/fs-playground/validate", require("./routes/dataValidationRoute"));
 app.use("/fs-playground/secret-santa", require("./routes/secreSantaRoute"));
+app.use("/fs-playground/my-to-do-lists", require("./routes/toDoListsRoutes"));
 
 app.listen(PORT, () => {
     console.log(`Listening to PORT ${PORT}`);
