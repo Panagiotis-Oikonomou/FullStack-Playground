@@ -108,7 +108,7 @@ function MyToDoLists() {
                 <Trash onClick={() => removeList(value.listid)} />
               </div>
               <div className={`${style.flexCenterCenter} ${style.insideListName}`}>
-                <Link to={`/to-do-list/list/${value.listtype}/${value.listname}/${value.listid}`}>
+                <Link to={`/to-do-list/${value.listtype}/${value.listname}/${value.listid}`}>
                   {value.listname}
                 </Link>
               </div>
