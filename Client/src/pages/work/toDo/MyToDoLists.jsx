@@ -31,6 +31,7 @@ function MyToDoLists() {
   function checkChanges(e) {
     const { name, value } = e.target;
     if (value.length > 15) return;
+    if (name === "name" && lists.some(l => l.listname == value.trim())) return;
     setNewListOptions(p => ({ ...p, [name]: name === "type" ? value === "true" : value }));
   }
 
@@ -43,8 +44,15 @@ function MyToDoLists() {
       allowOutsideClick: false,
       draggable: true,
       showCancelButton: true
-    }).then((result) => {
-      if (result.isConfirmed) setLists(r => r.filter(l => l.listid !== index));
+    }).then( async (result) => {
+      try {
+        if (result.isConfirmed) {
+          const res = await axiosPrivate.delete(`/my-to-do-lists/${index}`);
+          if(res.status === 204) setLists(r => r.filter(l => l.listid !== index));
+        }
+      } catch (error) {
+        console.log(error);
+      }
     });
   }
 
@@ -76,7 +84,7 @@ function MyToDoLists() {
                     <HelpCircle size={15} onMouseLeave={() => setShowHelp(false)} onMouseOver={() => setShowHelp(true)} />
                   </div>
                   {showHelp &&
-                    <div className={`${style.flex} ${style.helpText}`}><p>You can have only 15 characters for the name of the list and you need to choose the type of the list. In the next page you need to add at least one item for the list to be saved.</p></div>
+                    <div className={`${style.flex} ${style.helpText}`}><p>You can have only 15 characters for the name of the list and you need to choose the type of the list. In the next page you need to add at least one item for the list to be saved. You can't the same list name again.</p></div>
                   }
                 </div>
               </div>
@@ -93,7 +101,7 @@ function MyToDoLists() {
                 <Trash onClick={() => removeList(value.listid)} />
               </div>
               <div className={`${style.flexCenterCenter} ${style.insideListName}`}>
-                <Link to={`/to-do-list/list/${value.listtype}/${value.listname}`}>
+                <Link to={`/to-do-list/list/${value.listtype}/${value.listname}/${value.listid}`}>
                   {value.listname}
                 </Link>
               </div>
