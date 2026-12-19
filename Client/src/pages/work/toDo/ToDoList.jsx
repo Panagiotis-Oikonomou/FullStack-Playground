@@ -6,7 +6,7 @@ import Swal from "sweetalert2";
 import { sortByNameAscending, sortByNameDescending, sortByPriorityAscending, sortByPriorityDescending } from "../../../utils/sorting";
 
 function ToDoList() {
-  let {type, name} = useParams();
+  let {type, name, listid} = useParams();
   type = type === "true" ? true : false;
   const [tasks, setTasks] = useState([]);
   const [showFilters, setShowFilters] = useState(false);

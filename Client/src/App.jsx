@@ -22,8 +22,7 @@ function App() {
 
           <Route element={<RequireAuth />}>
             <Route path="/my-to-do-lists" element={<MyToDoLists />}></Route>
-            <Route path="/to-do-list/newList/:type/:name" element={<ToDoList />}></Route>
-            <Route path="/to-do-list/list/:type/:name/:listid" element={<ToDoList />}></Route>
+            <Route path="/to-do-list/:type/:name/:listid" element={<ToDoList />}></Route>
           </Route>
         </Route>
 

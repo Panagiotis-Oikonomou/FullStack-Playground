@@ -6,7 +6,6 @@ import useAxiosPrivate from "../../../hooks/useAxiosPrivate";
 import Swal from "sweetalert2";
 
 function MyToDoLists() {
-  // const [lists, setLists] = useState([{name: "listkkkkkkkkkkkk1", type: false}, {name: "list2", type: true}, {name: "list3", type: false}, {name: "list1", type: false}, {name: "list2", type: true} ]);
   const [lists, setLists] = useState([]);
   const [newListForm, setNewListForm] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
@@ -44,11 +43,11 @@ function MyToDoLists() {
       allowOutsideClick: false,
       draggable: true,
       showCancelButton: true
-    }).then( async (result) => {
+    }).then(async (result) => {
       try {
         if (result.isConfirmed) {
           const res = await axiosPrivate.delete(`/my-to-do-lists/${index}`);
-          if(res.status === 204) setLists(r => r.filter(l => l.listid !== index));
+          if (res.status === 204) setLists(r => r.filter(l => l.listid !== index));
         }
       } catch (error) {
         console.log(error);
@@ -56,8 +55,16 @@ function MyToDoLists() {
     });
   }
 
-  function addNewList() {
-    navigate(`/to-do-list/list/${newListOptions.type}/${newListOptions.name}`);
+  async function addNewList() {
+    try {
+      const res = await axiosPrivate.post("/my-to-do-lists", { type: newListOptions.type, name: newListOptions.name });
+      if (res.status === 200 && res.data) {
+        setNewListOptions(p => ({ ...p, type: "", name: "" }));
+        navigate(`/to-do-list/${newListOptions.type}/${newListOptions.name}/${res.data.listid}`);
+      }
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (

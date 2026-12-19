@@ -10,6 +10,17 @@ exports.getMyLists = async (req, res) => {
     }
 }
 
+exports.addNewList = async (req, res) => {
+    try {
+        const sql = "INSERT INTO to_do_lists (userid, listname, listtype) VALUES (?, ?, ?)";
+        const {name, type} = req.body;
+        const [rows] = await db.execute(sql, [req.userid, name, type]);
+        return res.status(200).json({listid: rows.insertId});
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 exports.deleteAList = async (req, res) => {
     try {
         const sql = "DELETE FROM to_do_lists WHERE listid = ?";
