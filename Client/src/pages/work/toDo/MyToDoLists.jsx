@@ -1,6 +1,6 @@
 import style from "./MyToDoLists.module.css";
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { HelpCircle, Trash } from "lucide-react";
 import useAxiosPrivate from "../../../hooks/useAxiosPrivate";
 import Swal from "sweetalert2";
@@ -10,7 +10,6 @@ function MyToDoLists() {
   const [newListForm, setNewListForm] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [newListOptions, setNewListOptions] = useState({ name: "", type: "" });
-  const navigate = useNavigate();
   const axiosPrivate = useAxiosPrivate();
 
   useEffect(() => { document.title = "My To Do Lists" }, []);
@@ -54,13 +53,13 @@ function MyToDoLists() {
       }
     });
   }
-
+  
   async function addNewList() {
     try {
       const res = await axiosPrivate.post("/my-to-do-lists", { type: newListOptions.type, name: newListOptions.name });
       if (res.status === 200 && res.data) {
         setNewListOptions(p => ({ ...p, type: "", name: "" }));
-        navigate(`/to-do-list/${newListOptions.type}/${newListOptions.name}/${res.data.listid}`);
+        setLists(l => [...l, {listid: res.data.listid, listname: newListOptions.name, listtype: newListOptions.type}]);
       }
     } catch (error) {
       console.log(error);

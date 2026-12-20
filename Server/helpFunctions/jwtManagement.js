@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 const db = require("../config/db");
 
 const createAccessToken = (userid, username) => {
-    return jwt.sign({ userid, username }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "10s" });
+    return jwt.sign({ userid, username }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "5m" });
 }
 
 const createRefreshToken = (userid, username) => {

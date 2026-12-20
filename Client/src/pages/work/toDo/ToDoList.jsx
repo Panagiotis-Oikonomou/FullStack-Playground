@@ -5,6 +5,7 @@ import { Trash2, EditIcon, Filter } from "lucide-react";
 import Swal from "sweetalert2";
 import { sortByNameAscending, sortByNameDescending, sortByPriorityAscending, sortByPriorityDescending } from "../../../utils/sorting";
 import useAxiosPrivate from "../../../hooks/useAxiosPrivate";
+import resetTimer from "../../../utils/resetTimer";
 
 function ToDoList() {
   let { type, name, listid } = useParams();
@@ -16,8 +17,11 @@ function ToDoList() {
   const [newTask, setNewTask] = useState(true);
   const [sortingMethod, setSortingMethod] = useState("ascending");
   const [task, setTask] = useState({ name: "", priority: 0 });
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => { document.title = "To Do List" }, []);
+
+  useEffect(() => { resetTimer(successMessage, setSuccessMessage); }, [successMessage]);
 
   useEffect(() => {
     const getListItems = async () => {
@@ -106,6 +110,7 @@ function ToDoList() {
   async function saveChanges() {
     try {
       const res = await axiosPrivate.post(`/my-to-do-lists/list/${listid}`, tasks);
+      if(res.status === 201) setSuccessMessage("The items where saved successfully");
     } catch (error) {
       console.log(error);
     }
@@ -186,7 +191,7 @@ function ToDoList() {
             </div>
 
             <div className={`${style.flex} ${style.bottom}`}>
-              
+              <div className={`${style.flex} ${style.bottomUp}`}>
               {type ? (
                 <button onClick={goForNewTask}>New Task</button>
               ) : (
@@ -209,6 +214,8 @@ function ToDoList() {
                   <span title="Filter" onClick={() => setShowFilters(prev => !prev)}><Filter /></span>
                 </div>
               </div>
+                  </div>
+              <div className={`${style.flex} ${style.bottomBottom}`}>{successMessage}</div>
             </div>
           </div>) : (
           <div className={`${style.flex} ${style.list}`}>

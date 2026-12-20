@@ -79,9 +79,21 @@
 }
 
 .bottom {
-  justify-content: space-between;
+  flex-direction: column;
   width: 100%;
   margin: auto;
+  gap: 10px;
+}
+
+.bottomUp, .bottomBottom{
+  justify-content: space-between;
+  width: 100%;
+}
+
+.bottomBottom{
+  justify-content: center;
+  font-size: 1.2em;
+  font-weight: 600;
 }
 
 .bottom button,
@@ -228,7 +240,8 @@
 }
 
 .iconButton:disabled,
-.newTask button:disabled {
+.newTask button:disabled,
+.bottom button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
