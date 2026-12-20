@@ -8,5 +8,6 @@ router.post("/", verifyJWT, list.addNewList);
 router.delete("/:listid", verifyJWT, list.deleteAList);
 
 router.get("/list/:type/:name/:listid", verifyJWT, list.getListItems);
+router.post("/list/:listid", verifyJWT, list.addListItems);
 
 module.exports = router;

@@ -7,7 +7,7 @@ import { sortByNameAscending, sortByNameDescending, sortByPriorityAscending, sor
 import useAxiosPrivate from "../../../hooks/useAxiosPrivate";
 
 function ToDoList() {
-  let {type, name, listid} = useParams();
+  let { type, name, listid } = useParams();
   const axiosPrivate = useAxiosPrivate();
   const navigate = useNavigate()
   type = type == 1 ? true : false;
@@ -15,7 +15,7 @@ function ToDoList() {
   const [showFilters, setShowFilters] = useState(false);
   const [newTask, setNewTask] = useState(true);
   const [sortingMethod, setSortingMethod] = useState("ascending");
-  const [task, setTask] = useState({ name: "", priority: "" });
+  const [task, setTask] = useState({ name: "", priority: 0 });
 
   useEffect(() => { document.title = "To Do List" }, []);
 
@@ -23,8 +23,8 @@ function ToDoList() {
     const getListItems = async () => {
       try {
         const res = await axiosPrivate.get(`/my-to-do-lists/list/${type}/${encodeURIComponent(name)}/${listid}`);
-        if(res.status === 200 && res.data){
-          if(res.data.length > 0) setTasks(res.data.map(task => ({...task, change: false})));
+        if (res.status === 200 && res.data) {
+          if (res.data.length > 0) setTasks(res.data.map(task => ({ ...task, change: false })));
         }
       } catch (error) {
         console.log(error);
@@ -44,14 +44,14 @@ function ToDoList() {
       draggable: true,
       showCancelButton: true
     }).then((result) => {
-      if (result.isConfirmed) setTasks(r => r.filter(t => t.itemid !== index))
+      if (result.isConfirmed) setTasks(r => r.filter((_, i) => i !== index))
     });
   }
 
   function changeEdit(val, index, name) {
     if (name == "task" && val.length < 1 || val.length > 20) return;
-    if (name == "check") setTasks(r => r.map(task => task.itemid === index ? { ...task, checked: !task.checked, change: false } : task));
-    else setTasks(r => r.map(task => task.itemid === index ? { ...task, [name]: val } : task));
+    if (name == "check") setTasks(r => r.map((task, i) => i === index ? { ...task, checked: !task.checked, change: false } : task));
+    else setTasks(r => r.map((task, i) => i === index ? { ...task, [name]: val } : task));
   }
 
   function checkNewTask(e) {
@@ -62,7 +62,7 @@ function ToDoList() {
 
   function goBack() {
     setNewTask(true);
-    setTask(p => ({ name: "", priority: "" }));
+    setTask(p => ({ name: "", priority: 0 }));
   }
 
   function createTask() {
@@ -103,6 +103,14 @@ function ToDoList() {
     }
   }
 
+  async function saveChanges() {
+    try {
+      const res = await axiosPrivate.post(`/my-to-do-lists/list/${listid}`, tasks);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   return (
     <div className={`${style.flex} ${style.container}`}>
       <div className={style.title}>
@@ -135,22 +143,22 @@ function ToDoList() {
                 </thead>
                 <tbody>
                   {tasks.length == 0 && <tr><td colSpan={3} style={{ height: "150px" }}><div className={`${style.flexCenterCenter} ${style.noItems}`}>No Items</div></td></tr>}
-                  {tasks.map(value => {
+                  {tasks.map((value, index) => {
                     return (
-                      <tr key={value.itemid} className={value.checked ? (type ? style.completedOne : style.completedTwo) : ""}>
+                      <tr key={index} className={value.checked ? (type ? style.completedOne : style.completedTwo) : ""}>
                         <td>
                           <div className={`${style.flex} ${style.task}`} onBlur={(e) => {
                             if (!e.currentTarget.contains(e.relatedTarget)) {
-                              changeEdit(false, value.itemid, "change");
+                              changeEdit(false, index, "change");
                             }
                           }}>
-                            <input type="text" value={value.task} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, value.itemid, "task")} />
+                            <input type="text" value={value.task} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, index, "task")} />
                           </div>
                         </td>
                         {type && (
                           <td>
                             <div className={`${style.flex} ${style.priority}`}>
-                              <select name="priority" value={value.priority} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, value.itemid, "priority")} >
+                              <select name="priority" value={value.priority} disabled={!value.change} onChange={(e) => changeEdit(e.target.value, index, "priority")} >
                                 <option value="1">Urgent</option>
                                 <option value="2">High</option>
                                 <option value="3">Medium</option>
@@ -161,11 +169,11 @@ function ToDoList() {
                         )}
                         <td>
                           <div className={`${style.flexCenterCenter} ${style.icons}`}>
-                            <input type="checkbox" name="toDo1" title="Done" value={value.checked} checked={value.checked} onChange={() => changeEdit(0, value.itemid, "check")} />
-                            <button className={`${style.flex} ${style.iconButton}`} title="Edit" disabled={value.checked} onClick={() => changeEdit(true, value.itemid, "change")}>
+                            <input type="checkbox" name="toDo1" title="Done" value={value.checked} checked={value.checked} onChange={() => changeEdit(0, index, "check")} />
+                            <button className={`${style.flex} ${style.iconButton}`} title="Edit" disabled={value.checked} onClick={() => changeEdit(true, index, "change")}>
                               <EditIcon className={style.editDeleteIcon} />
                             </button>
-                            <button className={`${style.flex} ${style.iconButton}`} title="Remove" onClick={() => removeItem(value.itemid)}>
+                            <button className={`${style.flex} ${style.iconButton}`} title="Remove" onClick={() => removeItem(index)}>
                               <Trash2 className={style.editDeleteIcon} />
                             </button>
                           </div>
@@ -178,13 +186,14 @@ function ToDoList() {
             </div>
 
             <div className={`${style.flex} ${style.bottom}`}>
+              
               {type ? (
                 <button onClick={goForNewTask}>New Task</button>
               ) : (
                 <button onClick={goForNewTask}>New Item</button>
               )}
               <div className={`${style.flex} ${style.bottomRight}`}>
-                <button>Save Changes</button>
+                <button onClick={saveChanges} disabled={tasks.length === 0}>Save Changes</button>
                 <div className={style.filterContainer}>
                   {showFilters &&
                     <div className={style.filtersAll}>
@@ -197,7 +206,7 @@ function ToDoList() {
                       </div>
                     </div>
                   }
-                  {type && <span title="Filter" onClick={() => setShowFilters(prev => !prev)}><Filter /></span>}
+                  <span title="Filter" onClick={() => setShowFilters(prev => !prev)}><Filter /></span>
                 </div>
               </div>
             </div>
