@@ -34,11 +34,11 @@ function Home() {
       </div>
 
       <div className={style.all}>
-        <HomeCard title={"Rock-Paper-Scissors"} image={rockPaperScissors} auth={auth} route={"/rock_paper_scissors"} protect={false} />
-        <HomeCard title={"Tic-Tac-Toe"} image={ticTacToe} auth={auth} route={"/tictactoe"} protect={false} />
-        <HomeCard title={"Secret Santa"} image={secretSanta} auth={auth} route={"/secret-santa"} protect={false} />
-        <HomeCard title={"To Do List"} image={toDoList} auth={auth} route={"/my-to-do-lists"} protect={true} />
-        <HomeCard title={"Yearly Planner"} image={yearlyPlanner} auth={auth} route={"/schedule"} protect={false} />
+        <HomeCard title="Rock-Paper-Scissors" image={rockPaperScissors} auth={auth} route="/rock_paper_scissors" protect={false} />
+        <HomeCard title="Tic-Tac-Toe" image={ticTacToe} auth={auth} route="/tictactoe" protect={false} />
+        <HomeCard title="Secret Santa" image={secretSanta} auth={auth} route="/secret-santa" protect={false} />
+        <HomeCard title="To Do List" image={toDoList} auth={auth} route="/my-to-do-lists" protect={true} />
+        <HomeCard title="Yearly Planner" image={yearlyPlanner} auth={auth} route="/schedule" protect={false} />
       </div>
     </div>
   )
