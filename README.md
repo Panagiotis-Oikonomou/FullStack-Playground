@@ -27,4 +27,6 @@ The goal is to learn by building, explore new ideas, and gradually develop more 
 | Rock Paper Scissors | A simple interactive game against the computer. | Completed |
 | Tic-Tac-Toe | A simple interactive game for two players | Completed |
 | Secret Santa | A simple project that lets you make the selection in Secret Santa easy | Completed |
-| To do list | A simple place to have your lists and manage them | In progress |
+| To do list | A simple place to have your lists and manage them | Completed |
+| Schedule | A simple project that lets the user to use a calendar to schedule their plans trhoughout the years | In progress |
+| Calculator | A advanced calculator | Not started |
