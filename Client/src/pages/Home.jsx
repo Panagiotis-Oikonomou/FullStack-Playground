@@ -7,6 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import useAuth from "../hooks/useAuth";
 import useLogout from "../hooks/useLogout";
+import { LockKeyhole } from "lucide-react";
 
 function Home() {
     useEffect(() => { document.title = "Home" }, []);
@@ -64,7 +65,10 @@ function Home() {
                         <div className={style.eachOther}>
                             <img src={toDoList} />
                         </div>
-                        <div className={style.projectTitle}>To Do List</div>
+                        <div className={style.projectTitle}>
+                            <div className={style.pTitle}>To Do List</div>
+                            {!auth.accessToken && <div className={style.lock}><LockKeyhole/></div>}
+                        </div>
                     </Link>
                 </div>
             </div>

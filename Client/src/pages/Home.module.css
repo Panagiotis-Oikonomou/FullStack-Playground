@@ -74,6 +74,18 @@
   font-size: 1.2em;
 }
 
+.lock {
+  display: flex;
+  justify-content: right;
+  width: 10%;
+}
+
+.pTitle {
+  display: flex;
+  justify-content: center;
+  width: 90%;
+}
+
 .eachOther img {
   width: 50%;
   height: 100%;
@@ -144,6 +156,11 @@
     width: 50%;
   }
 
+  .lock {
+    height: 100%;
+    align-items: baseline;
+  }
+
   .eachOther img {
     width: 70%;
     height: 100%;
@@ -161,5 +178,9 @@
 
   .eachOther img {
     width: 100%;
+  }
+
+  .lock {
+    width: 15%;
   }
 }
