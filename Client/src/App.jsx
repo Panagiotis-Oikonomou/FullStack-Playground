@@ -9,9 +9,9 @@ import MyToDoLists from "./pages/work/toDo/MyToDoLists";
 import Register from "./pages/registerLogin/Register";
 import Login from "./pages/registerLogin/Login";
 
-import RequireAuth from "./components/RequireAuth";
-import Layout from "./components/Layout";
-import PersistLogin from "./components/PersistLogin";
+import RequireAuth from "./components/routing/RequireAuth";
+import Layout from "./components/layout/Layout";
+import PersistLogin from "./components/routing/PersistLogin";
 
 function App() {
   return (

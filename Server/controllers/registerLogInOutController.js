@@ -23,7 +23,6 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
     try {
         const cookies = req.cookies;
-        console.log(`cookie available at login: ${JSON.stringify(cookies)}`)
         const { username, password } = req.body;
 
         if (!username || !password) return res.status(400).json({ message: "Username and password are required" });

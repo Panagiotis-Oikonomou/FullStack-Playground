@@ -42,55 +42,6 @@
   overflow-x: hidden;
 }
 
-.other {
-  display: flex;
-  width: 100%;
-  height: 200px;
-  color: black;
-  background-color: white;
-}
-
-.insideOther {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  gap: 10px;
-}
-
-.eachOther {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  height: 80%;
-  transition: background-color 0.3s ease;
-}
-
-.projectTitle {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  font-size: 1.2em;
-}
-
-.lock {
-  display: flex;
-  justify-content: right;
-  width: 10%;
-}
-
-.pTitle {
-  display: flex;
-  justify-content: center;
-  width: 90%;
-}
-
-.eachOther img {
-  width: 50%;
-  height: 100%;
-}
-
 .buttons button {
   background-color: black;
   color: white;
@@ -102,10 +53,6 @@
 .all a {
   text-decoration: none;
   color: inherit;
-}
-
-.insideOther:hover {
-  background-color: orange;
 }
 
 .buttons button:hover {
@@ -139,48 +86,10 @@
   .buttons button {
     font-size: 1.4em;
   }
-
-  .insideOther {
-    flex-direction: row;
-    gap: 5px;
-  }
-
-  .eachOther {
-    justify-content: flex-start;
-    width: 70%;
-    height: 100%;
-  }
-
-  .projectTitle {
-    align-items: center;
-    width: 50%;
-  }
-
-  .lock {
-    height: 100%;
-    align-items: baseline;
-  }
-
-  .eachOther img {
-    width: 70%;
-    height: 100%;
-  }
 }
 
 @media only screen and (min-width: 1200px) {
   .all {
     grid-template-columns: repeat(4, 1fr);
-  }
-
-  .eachOther {
-    width: 50%;
-  }
-
-  .eachOther img {
-    width: 100%;
-  }
-
-  .lock {
-    width: 15%;
   }
 }
