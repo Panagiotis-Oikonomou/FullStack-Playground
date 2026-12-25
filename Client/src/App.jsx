@@ -12,6 +12,7 @@ import Login from "./pages/registerLogin/Login";
 import RequireAuth from "./components/routing/RequireAuth";
 import Layout from "./components/layout/Layout";
 import PersistLogin from "./components/routing/PersistLogin";
+import Schedule from "./pages/work/schedule/Schedule";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           </Route>
         </Route>
 
+        <Route path="/schedule" element={<Schedule />}></Route>
         <Route path="/sign-up" element={<Register />}></Route>
         <Route path="/sign-in" element={<Login />}></Route>
 
