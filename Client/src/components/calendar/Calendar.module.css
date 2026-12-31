@@ -1,0 +1,18 @@
+.addEventContainer, .eventContainer{
+    position:absolute;
+    top: 40%;
+    left: 40%;
+    z-index: 1000;
+    height: 300px;
+    width: 300px;
+    background-color: rgb(3, 7, 18);
+    color: white;
+    border: 3px solid white;
+    border-radius: 25px;
+}
+
+.insideAddEvent, .insideEvent {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
