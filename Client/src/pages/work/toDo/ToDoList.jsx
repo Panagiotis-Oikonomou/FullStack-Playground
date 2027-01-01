@@ -225,7 +225,7 @@ function ToDoList() {
               {type && (
                 <>
                   <select onChange={checkNewTask} name="priority" value={task.priority}>
-                    <option value="" disabled>Select Priority</option>
+                    <option value="0" disabled>Select Priority</option>
                     <option value="1">Urgent</option>
                     <option value="2">High</option>
                     <option value="3">Medium</option>
@@ -234,7 +234,7 @@ function ToDoList() {
                   <button onClick={createTask} disabled={task.name == "" || task.priority == ""}>Create Task</button>
                 </>
               )}
-              {!type && <button onClick={createTask} disabled={task.name == ""}>Create Item</button>}
+              {!type && <button onClick={createTask} disabled={task.name === ""}>Create Item</button>}
               <button onClick={goBack}>Go Back</button>
             </div>
           </div>
