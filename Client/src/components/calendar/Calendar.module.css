@@ -22,16 +22,26 @@
     align-items: center;
     flex-direction: column;
     font-size: 1.5em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 150px;
+    justify-content: center;
 }
 
 .hoursMins, .hoursMinsOp{
     display: flex;
     font-size: 1.5em;
+    height: 50px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .hoursMinsHiding{
     display: flex;
-    font-size: 1.3em;
+    font-size: 1.2em;
     opacity: 0.3;
 }
 

@@ -68,26 +68,19 @@ function Calendar() {
   function changeHoursMins(type, direction) {
     let i;
     if (type === "h") {
-      if (direction === "u") i = hoursIndex === hours.length - 1 ? 0 : hoursIndex + 1;
-      else i = hoursIndex === 0 ? hours.length - 1 : hoursIndex - 1;
+      if (direction === "u") i = hoursIndex === 0 ? hours.length - 1 : hoursIndex - 1;
+      else i = hoursIndex === hours.length - 1 ? 0 : hoursIndex + 1;
       setHoursIndex(i);
     }
     else {
-      if (direction === "u") i = minsIndex === mins.length - 1 ? 0 : minsIndex + 1;
-      else i = minsIndex === 0 ? mins.length - 1 : minsIndex - 1;
+      if (direction === "u") i = minsIndex === 0 ? mins.length - 1 : minsIndex - 1;
+      else i = minsIndex === mins.length - 1 ? 0 : minsIndex + 1;
       setMinsIndex(i);
     }
   }
 
   return (
     <>
-      {/* const date = new Date(dateStr + 'T00:00:00'); */}
-      {/* <div>
-                <button onClick={() => controller.nextYear()}>{buttons.nextYear.text}</button>
-                <button onClick={() => controller.prevYear()}>{buttons.prevYear.text}</button>
-                <button onClick={() => setAllTheEvent(p => [...p, event])}>Add an event</button>
-                <div>Title {controller.view?.title}</div>
-            </div> */}
 
       <FullCalendar
         plugins={[themePlugin, dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin]}
@@ -128,21 +121,21 @@ function Calendar() {
             <h3>Add Event</h3>
             <div className={style.hoursMinsContainer}>
               <div className={style.hoursMinsHiding}>
-                {hoursIndex === 0 ? "23" : hours[hoursIndex - 1]} | {minsIndex === 0 ? "59" : mins[minsIndex - 1]}
+                {hoursIndex === 0 ? "23" : hours[hoursIndex - 1]} &nbsp;|&nbsp; {minsIndex === 0 ? "59" : mins[minsIndex - 1]}
               </div>
               <div className={style.hoursMins}>
                 <div className={style.arrows}>
-                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
-                    <ArrowBigUpDash onClick={() => changeHoursMins("h", "u")} />
+                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("h", "u")}>
+                    <ArrowBigUpDash />
                   </button>
-                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
-                    <ArrowBigDownDash onClick={() => changeHoursMins("h", "d")} />
+                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("h", "d")}>
+                    <ArrowBigDownDash />
                   </button>
                 </div>
-                | {hours[hoursIndex]} : {mins[minsIndex]} |
+                 {hours[hoursIndex]} : {mins[minsIndex]} 
                 <div className={style.arrows}>
-                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
-                    <ArrowBigUpDash onClick={() => changeHoursMins("m", "u")} />
+                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "u")}>
+                    <ArrowBigUpDash />
                   </button>
                   <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
                     <ArrowBigDownDash />
@@ -150,7 +143,7 @@ function Calendar() {
                 </div>
               </div>
               <div className={style.hoursMinsHiding}>
-                {hoursIndex === hours.length - 1 ? "00" : hours[hoursIndex + 1]} | {minsIndex === mins.length - 1 ? "00" : mins[minsIndex + 1]}
+                {hoursIndex === hours.length - 1 ? "00" : hours[hoursIndex + 1]} &nbsp;|&nbsp; {minsIndex === mins.length - 1 ? "00" : mins[minsIndex + 1]}
               </div>
               <div className={style.allDayLabel}>
                 <input type="checkbox" checked={noTime} onChange={() => setNoTime(t => !t)} id="noTime" />
