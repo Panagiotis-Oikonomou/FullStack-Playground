@@ -27,6 +27,7 @@ function Calendar() {
   const [mins, setMins] = useState([]);
   const [hoursIndex, setHoursIndex] = useState(0);
   const [minsIndex, setMinsIndex] = useState(0);
+  const [noTime, setNoTime] = useState(false);
 
   useEffect(() => {
     const handleAddClickOutside = (event) => {
@@ -64,18 +65,16 @@ function Calendar() {
   }, []);
 
 
-  function changeHoursMins(type, direction){
+  function changeHoursMins(type, direction) {
     let i;
-    if(type === "h"){
-      if(direction === "u") i = hoursIndex === hours.length - 1 ? 0 : hoursIndex + 1;
-      else  i = hoursIndex === 0 ? hours.length - 1 : hoursIndex - 1;
-      console.log(type, i);
+    if (type === "h") {
+      if (direction === "u") i = hoursIndex === hours.length - 1 ? 0 : hoursIndex + 1;
+      else i = hoursIndex === 0 ? hours.length - 1 : hoursIndex - 1;
       setHoursIndex(i);
     }
-    else{
-      if(direction === "u") i = minsIndex === mins.length - 1 ? 0 : minsIndex + 1;
-      else  i = minsIndex === 0 ? mins.length - 1 : minsIndex - 1;
-      console.log(type, i);
+    else {
+      if (direction === "u") i = minsIndex === mins.length - 1 ? 0 : minsIndex + 1;
+      else i = minsIndex === 0 ? mins.length - 1 : minsIndex - 1;
       setMinsIndex(i);
     }
   }
@@ -124,28 +123,39 @@ function Calendar() {
         }}
       />
       {showAddEvent && (
-        <div ref={addRef} className={style.addEventContainer}>
+        <div ref={addRef} className={darkTheme ? style.addEventContainerDark : style.addEventContainerLight}>
           <div className={style.insideAddEvent}>
             <h3>Add Event</h3>
             <div className={style.hoursMinsContainer}>
               <div className={style.hoursMinsHiding}>
-               {/* {hours[hoursIndex - 1]} | {mins[minsIndex - 1]}  */}
-               { hoursIndex === 0 ? "23" : hours[hoursIndex - 1]} | { minsIndex === 0 ? "59" : mins[minsIndex - 1]}
+                {hoursIndex === 0 ? "23" : hours[hoursIndex - 1]} | {minsIndex === 0 ? "59" : mins[minsIndex - 1]}
               </div>
               <div className={style.hoursMins}>
                 <div className={style.arrows}>
-                  <ArrowBigDownDash onClick={() => changeHoursMins("h", "d")}/>
-                  <ArrowBigUpDash onClick={() => changeHoursMins("h", "u")}/>
+                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
+                    <ArrowBigUpDash onClick={() => changeHoursMins("h", "u")} />
+                  </button>
+                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
+                    <ArrowBigDownDash onClick={() => changeHoursMins("h", "d")} />
+                  </button>
                 </div>
-                | {hours[hoursIndex]} | {mins[minsIndex]} |
+                | {hours[hoursIndex]} : {mins[minsIndex]} |
                 <div className={style.arrows}>
-                  <ArrowBigDownDash onClick={() => changeHoursMins("m", "d")}/>
-                  <ArrowBigUpDash onClick={() => changeHoursMins("m", "u")}/>
+                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
+                    <ArrowBigUpDash onClick={() => changeHoursMins("m", "u")} />
+                  </button>
+                  <button className={style.arrow} disabled={noTime} onClick={() => changeHoursMins("m", "d")}>
+                    <ArrowBigDownDash />
+                  </button>
                 </div>
               </div>
               <div className={style.hoursMinsHiding}>
-               { hoursIndex === hours.length - 1 ? "00" : hours[hoursIndex + 1]} | { minsIndex === mins.length - 1 ? "00" : mins[minsIndex + 1]}
-              </div> 
+                {hoursIndex === hours.length - 1 ? "00" : hours[hoursIndex + 1]} | {minsIndex === mins.length - 1 ? "00" : mins[minsIndex + 1]}
+              </div>
+              <div className={style.allDayLabel}>
+                <input type="checkbox" checked={noTime} onChange={() => setNoTime(t => !t)} id="noTime" />
+                <label htmlFor="noTime">All day</label>
+              </div>
             </div>
           </div>
         </div>

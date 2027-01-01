@@ -1,13 +1,10 @@
-.addEventContainer, .eventContainer{
+.addEventContainerDark, .eventContainerDark, .addEventContainerLight, .eventContainerLight{
     position:absolute;
-    top: 40%;
-    left: 40%;
+    top: 30%;
+    left: 30%;
     z-index: 1000;
-    height: 300px;
-    width: 300px;
-    background-color: rgb(3, 7, 18);
-    color: white;
-    border: 3px solid white;
+    height: 500px;
+    width: 500px;
     border-radius: 25px;
 }
 
@@ -17,7 +14,7 @@
     flex-direction: column;
     padding: 10px;
     height: 100%;
-    gap: 10px;
+    gap: 15px;
 }
 
 .hoursMinsContainer{
@@ -27,7 +24,7 @@
     font-size: 1.5em;
 }
 
-.hoursMins{
+.hoursMins, .hoursMinsOp{
     display: flex;
     font-size: 1.5em;
 }
@@ -43,6 +40,40 @@
     flex-direction: column;
 }
 
+.allDayLabel{
+    display: flex;
+    gap: 10px;
+}
+
+.arrow{
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
 .arrows:hover{
     cursor: pointer;
+}
+
+.arrows button:disabled{
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.addEventContainerLight, .eventContainerLight{
+    background-color: white;
+    color: black;
+    border: 3px solid black;
+}
+
+.addEventContainerDark, .eventContainerDark{
+    background-color: rgb(3, 7, 18);
+    color: white;
+    border: 3px solid white;
 }
